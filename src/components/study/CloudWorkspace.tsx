@@ -24,7 +24,7 @@ export function CloudWorkspace({children}:{children:ReactNode}) {
         if(data?.data && typeof data.data==='object' && !Array.isArray(data.data)) useStore.setState({...data.data as object,demo:false});
         const save=()=>{
           const st=useStore.getState();if(st.demo)return;
-          const snapshot=JSON.parse(JSON.stringify(workspaceSnapshot(st))) as Json;
+          const snapshot=JSON.parse(JSON.stringify(workspaceSnapshot(st))) as NonNullable<Json>;
           setSync('Saving…');clearTimeout(timer);
           timer=setTimeout(()=>{queue=queue.then(async()=>{
             if(!alive||current!==generation)return;
